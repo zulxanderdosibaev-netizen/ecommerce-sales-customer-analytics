@@ -1,21 +1,21 @@
 # 🛒 E-Commerce Sales & Customer Analytics Solution
 
-![Power BI](https://img.shields.io/badge/Power_BI-F2C94C?style=for-the-badge&logo=powerbi&logoColor=black)
-![SQL](https://img.shields.io/badge/SQL-CC292B?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C94C?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![SQL](https://img.shields.io/badge/SQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 
 ---
 
 ## 📌 Executive Summary
 
-Комплексное End-to-End аналитическое решение для оценки продаж, клиентской базы и операционных метрик e-commerce бизнеса. Проект построен на практической связке ключевых инструментов аналитика:
+End-to-end analytics solution for evaluating sales performance, customer cohorts, and operational metrics in e-commerce, built on a practical stack:
 
-* **Excel:** Первичный аудит сырых данных, поиск и удаление дубликатов.
-* **T-SQL (SQL Server):** Решение прикладных бизнес-задач, фильтрация данных, расчет конверсий, отмен и сегментация аудитории.
-* **Power BI:** Создание семантического слоя (DAX-меры) и сборка интерактивного двухстраничного дашборда с кросс-фильтрацией для визуализации инсайтов.
+* **Excel:** Initial raw data audit, deduplication, and hygiene checks.
+* **T-SQL (SQL Server):** Business query logic, data filtering, conversion and cancellation calculations, and audience segmentation.
+* **Power BI:** Semantic layer (DAX measures) and an interactive two-page dashboard with cross-filtering for visual storytelling.
 
 ---
 
-## 🖼️ Visual Showcase
+## 📸 Visual Showcase
 
 | 1. Executive Overview | 2. Industry Deep Dive |
 | :---: | :---: |
@@ -25,29 +25,29 @@
 
 ## ⚡ Analytical Logic & Governance Matrix
 
-| Бизнес-вопрос | Решение (Стек) | Результат |
+| Business Question | Solution (Stack) | Impact |
 | :--- | :--- | :--- |
-| **Оптимизация выручки:**<br>Как избежать завышения Revenue из-за отмененных заказов? | Отфильтровали данные в SQL и написали меру в Power BI (`CALCULATE` по статусу `delivered`). | Исключили завышение выручки на 74.2% ($59.1M против реальных $15.2M). |
-| **Расчет отмен:**<br>Как точно оценить процент отмен и возвратов по компании? | Использовали точное деление и расчет метрик в Power BI (`DAX / SQL`). | Зафиксировали общий уровень отмен на отметке 24% для логистики. |
-| **Маркетинговый бюджет:**<br>Какая возрастная группа приносит основную прибыль? | Провели сегментацию клиентов по возрастам в Power BI (`age_group`). | Выявили целевую группу 36–50 лет ($19.5M выручки) для таргетинга. |
-| **Эффективность оплат:**<br>Какие платежные системы доминируют в транзакциях? | Провели агрегацию долей платежных систем в SQL/Power BI (`GROUP BY payment_mode`). | Установили, что UPI занимает 32.71%, а кредитные карты — 17.29%. |
+| **Revenue Inflation:**<br>How to avoid overstating revenue from canceled orders? | Filtered data in SQL and built a Power BI measure (`CALCULATE` by `delivered` status). | Eliminated a 74.2% revenue overstatement ($59.1M gross vs. $15.2M delivered). |
+| **Cancellation Rate:**<br>How to accurately measure cancellations and returns? | Used exact division and metric calculations in Power BI (`DAX / SQL`). | Established a 24% overall cancellation baseline for logistics review. |
+| **Marketing Budget:**<br>Which age group drives core revenue? | Segmented customers by age in Power BI (`age_group`). | Identified the 36–50 cohort ($19.5M revenue) as the primary targeting segment. |
+| **Payment Efficiency:**<br>Which payment methods dominate transactions? | Aggregated payment share in SQL/Power BI (`GROUP BY payment_mode`). | Found UPI accounts for 32.71% of transactions and credit cards for 17.29%. |
 
 ---
 
-## 💡 Бизнес-рекомендации на будущее (Strategic Action Plan)
+## 💡 Strategic Action Plan
 
-1. **Перераспределение маркетинга:** Направить основной рекламный бюджет на сегмент **36–50 лет (драйвер выручки на $19.5M)** и запустить для них персонализированные программы лояльности.
-2. **Оптимизация чекаута и комиссий:** Сделать платежный метод **UPI (32.71% транзакций)** приоритетным на первом экране оплаты, а также передоговориться с банками о снижении эквайринговых комиссий.
-3. **Борьба с 24% отмен:** Внедрить обязательный автоматический опрос при отмене заказа для выявления главных причин (проблемы с логистикой, долгая доставка или неудобная оплата).
-4. **Контроль завышения показателей:** Закрепить использование фильтрации по статусу `delivered` в SQL как единый стандарт (Single Source of Truth) для финотдела, чтобы исключить ошибки в бюджетировании.
+1. **Marketing Reallocation:** Focus primary ad spend on the **36–50 segment ($19.5M revenue driver)** and launch tailored loyalty programs.
+2. **Checkout & Fee Optimization:** Make **UPI (32.71% of transactions)** the default option at checkout and negotiate lower acquiring fees with banks.
+3. **Addressing 24% Cancellations:** Add a mandatory cancellation survey to capture root causes (logistics issues, slow delivery, or checkout friction).
+4. **Metric Governance:** Standardize `delivered`-status filtering in SQL as the Single Source of Truth for finance to prevent budgeting errors.
 
 ---
 
 ## 🤖 AI Usage & Quality Control
 
-* **Генерация и ускорение:** AI (Gemini) использовался для ускорения написания каркасов SQL-запросов (DDL, CASE WHEN) и DAX-формул.
-* **Документация и бизнес-форматирование:** Помощь в структурировании аналитической документации и оформлении README.
-* **Экспертный контроль (Quality Control):** Все сгенерированные AI скрипты прошли ручную валидацию и тестирование на корректность расчетов в SSMS и Power BI.
+* **Generation & Acceleration:** AI (Gemini) was used to speed up SQL query scaffolding (DDL, `CASE WHEN`) and DAX formulas.
+* **Documentation & Formatting:** Assisted in structuring analytical documentation and README layout.
+* **Quality Control:** All AI-generated scripts underwent manual validation and calculation testing in SSMS and Power BI.
 
 ---
 
@@ -55,16 +55,15 @@
 
 ```text
 e-commerce-sales-customer-analytics/
-├── Данные/
-│   └── E-Commerce Sales & Customer Analytics ORIGINAL.csv             # Исходные транзакционные данные
+├── Данные/               # Raw transactional dataset (E-Commerce Sales & Customer Analytics ORIGINAL.csv)
 ├── Power BI/
-    └── DAX_MEASURES.docx                                              #Dax-Меры
-│   └──E-Commerce Sales & Customer Analytics Dashboard.pbix            # Рабочий файл дашборда Power BI
+│   ├── DAX_MEASURES.docx
+│   └── E-Commerce Sales & Customer Analytics Dashboard.pbix
 ├── Скриншоты/
-│   ├── PART 1.png                                                     # Part 1: Executive Overview & Demographics
-│   ├── PART 2 - DEEP DIVE.png                                         # Part 2: Operational Deep Dive
-│   └── SCHEMA.png                                                     # Model Architecture View
+│   ├── PART 1.png        # Part 1: Executive Overview & Demographics
+│   ├── PART 2 - DEEP DIVE.png # Part 2: Operational Deep Dive
+│   └── SCHEMA.png        # Model Architecture View
 ├── Sql/
-│   └── E-Commerce Sales & Customer Analytics.sql                      # Комплекс из 9 T-SQL запросов для Ad-Hoc анализа
-├── .gitignore                                                         # Исключение временных файлов PBIX / OS
-└── README.md                                                          # Документация проекта
+│   └── E-Commerce Sales & Customer Analytics.sql # Suite of 9 T-SQL queries for ad-hoc analysis
+├── .gitignore            # Excludes temporary PBIX / OS files
+└── README.md             # Project documentation
